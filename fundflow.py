@@ -1,5 +1,6 @@
 
 import csv
+import math
 import os
 from datetime import datetime, date
 import calendar
@@ -98,7 +99,11 @@ def get_amount():
         try:
             amount = float(input("Enter amount (₹): "))
 
-            if amount <= 0:
+            # float() also accepts "nan" and "inf"; one such entry would
+            # turn every total and alert into nan/inf.
+            if not math.isfinite(amount):
+                print("Invalid amount. Please enter a number.")
+            elif amount <= 0:
                 print("Amount must be greater than 0.")
             else:
                 return amount
@@ -297,6 +302,10 @@ def set_budget():
     while True:
         try:
             budget = float(input("Enter monthly budget (₹): "))
+
+            if not math.isfinite(budget):
+                print("Please enter a valid number.")
+                continue
 
             if budget <= 0:
                 print("Budget must be greater than 0.")
